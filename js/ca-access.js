@@ -19,6 +19,8 @@
     HANDOFF_PARAMS.get("campsiteBridgeImport") === "1" ||
     HANDOFF_PARAMS.get("campsiteProject") === "bridge";
 
+  const AUTO_CREATIVE_ENTRY = /\/creative\/(?:index\.html)?$/.test(window.location.pathname);
+
   let loginSoundBufferPromise = null;
 
   function addStyles() {
@@ -329,7 +331,7 @@
       const result = await invokeAccess();
 
       if (result?.isApproved === true || result?.status === "approved") {
-        if (AUTO_APPROVED_HANDOFF) {
+        if (AUTO_APPROVED_HANDOFF || AUTO_CREATIVE_ENTRY) {
           unlockMainPage({ silent: true });
           return;
         }
