@@ -56,7 +56,7 @@
     // Authentication must not wait for policy I/O. The policy client keeps a
     // safe local fallback and may finish loading in the background.
     if (!window.CampsiteCaAccess) {
-      await loadScript(new URL('ca-access.js?v=5', base).href);
+      await loadScript(new URL('ca-access.js?v=6', base).href);
     }
 
     if (!window.CampsitePolicy) {
