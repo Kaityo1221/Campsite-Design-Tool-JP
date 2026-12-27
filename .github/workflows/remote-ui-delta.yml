@@ -1,5 +1,6 @@
 name: Remote UI isolated delta
 on:
+  workflow_dispatch:
   push:
     branches: [feature/remote-ui-v1-20261227]
     paths: ['.github/workflows/remote-ui-delta.yml']
@@ -7,6 +8,7 @@ permissions:
   contents: read
 jobs:
   remote-ui:
+    if: github.ref == 'refs/heads/feature/remote-ui-v1-20261227'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
