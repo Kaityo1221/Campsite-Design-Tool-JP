@@ -204,11 +204,11 @@ document.addEventListener("click", function (event) {
 
 });
 function showOpeningScreen() {
-  const opening = document.getElementById("openingScreen");
-
-  if (opening) {
-    opening.classList.add("show");
-  }
+  // UI only: the existing authentication/splash flow calls this after approval.
+  // The opening remains available from the existing optional shortcut.
+  document.getElementById("openingScreen")?.classList.remove("show");
+  document.body.classList.remove("opening-mode");
+  openTab("remote-home", null);
 }
 
 function startAdventure() {
@@ -224,7 +224,7 @@ function startAdventure() {
     }
   });
 
-  openTab("tool", targetButton);
+  openTab("remote-home", null);
 
   window.scrollTo({
     top: 0,

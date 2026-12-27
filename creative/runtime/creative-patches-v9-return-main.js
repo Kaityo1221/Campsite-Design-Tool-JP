@@ -4,7 +4,7 @@
 
   window.applyCreativePatches=function(src){
     src=previous(src);
-    const mainTarget='https://kaityo1221.github.io/Campsite-Design-Tool-JP/';
+    const mainTarget='../index.html';
 
     // 画面上部の「戻る」は CREATIVE MODE の開始画面へ戻す。
     // 現在の検証URL自身へ戻すことで、Next Labの開発トップや本体認証画面を挟まない。

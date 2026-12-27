@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="css/admin.css?v=28">
 <link rel="stylesheet" href="css/distance.css?v=42">
 <link rel="stylesheet" href="css/capacity.css?v=8">
+<link rel="stylesheet" href="css/remote-home.css?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon.png">
 <link rel="manifest" href="./manifest.json">
 <script
@@ -228,15 +229,13 @@
 
 <div class="container">
 
-  <div class="hero">
+  <section id="remote-home" class="tab-content active" aria-label="ホーム">
+  <div class="hero remote-hero">
     <div class="badge">Community Ambassador Support Tool</div>
 
     <h1>Campsite Design Tool</h1>
 
-    <p class="lead">
-      Wayfarer CSV / My Maps KML / KMZ から<br>
-      POIを読み込み、30m・40m円と既存POIレイヤーを自動生成します。
-    </p>
+    <img class="remote-hero-image" src="assets/remote-home-placeholder.png" width="960" height="540" alt="羊とキャンプサイトの仮イラスト">
   </div>
 
   <!-- =========================
@@ -364,18 +363,33 @@
     </symbol>
   </svg>
 
-  <section class="dashboard-section" aria-label="CREATIVE MODE">
-    <div class="dashboard-list">
-      <button type="button" id="creativeModeEntry"
-        class="dashboard-button neon-green"
-        style="grid-column: 1 / -1; width: 100%; border: 2px solid #67ff45 !important; box-shadow: 0 0 8px rgba(57,255,20,.95), 0 0 20px rgba(57,255,20,.55), inset 0 0 12px rgba(57,255,20,.16) !important;"
-        onclick="location.href='./creative/index.html'">
-        <svg class="dashboard-icon" aria-hidden="true"><use href="#icon-campsite"></use></svg>
-        <span class="dashboard-copy"><strong>CREATIVE MODE</strong><small>さあ、創作をはじめよう。</small></span>
-      </button>
-    </div>
-  </section>
-
+  <nav class="remote-grid" aria-label="6つの機能">
+    <button type="button" class="remote-panel remote-rules" onclick="openTab('guide', this)">
+      <svg class="remote-icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+      <strong>① ルール確認</strong><small>設計ルール</small>
+    </button>
+    <button type="button" class="remote-panel remote-prep" onclick="openTab('script', this)">
+      <svg class="remote-icon" aria-hidden="true"><use href="#icon-code"></use></svg>
+      <strong>② 準備する</strong><small>スクリプト導入</small>
+    </button>
+    <button type="button" class="remote-panel remote-acquire" onclick="openTab('remote-acquire', this)">
+      <svg class="remote-icon" aria-hidden="true"><use href="#icon-guide"></use></svg>
+      <strong>③ データを取得</strong><small>CSV取得</small>
+    </button>
+    <button type="button" id="creativeModeEntry" class="remote-panel remote-create" onclick="location.href='./creative/index.html'">
+      <svg class="remote-icon" aria-hidden="true"><use href="#icon-campsite"></use></svg>
+      <strong>④ 作る</strong><small>CREATIVE MODE</small>
+    </button>
+    <button type="button" class="remote-panel remote-check" onclick="openTab('remote-check', this)">
+      <svg class="remote-icon" aria-hidden="true"><use href="#icon-checklist"></use></svg>
+      <strong>⑤ チェックする</strong><small>完成KMZの確認</small>
+    </button>
+    <button type="button" class="remote-panel remote-reflect" onclick="openTab('remote-reflect', this)">
+      <svg class="remote-icon" aria-hidden="true"><use href="#icon-layers"></use></svg>
+      <strong>⑥ 反映する</strong><small>Google My Maps</small>
+    </button>
+  </nav>
+  <details class="remote-legacy"><summary>補助ツール・その他</summary>
   <!-- =========================
        事前準備
   ========================= -->
@@ -466,7 +480,7 @@
         </svg>
 
         <strong>距離チェック</strong>
-        <small>30m・40mの距離を確認</small>
+        <small>POIの間隔を確認</small>
       </button>
 
       <span class="route-arrow">→</span>
@@ -513,8 +527,11 @@
       </button>
     </div>
   </section>
+  </details>
 </div>
-  <section id="tool" class="tab-content active">
+  </section>
+  <div id="remote-home-return"><button type="button" class="remote-nav" onclick="openTab('remote-home', null)">← ホームへ</button></div>
+  <section id="tool" class="tab-content">
     <div class="panel">
       <h2>キャンプサイト用KMZを作成</h2>
       <div id="csvModeSummary" class="csv-mode-summary" style="display:none;">
@@ -527,14 +544,14 @@
       <div id="wayfarerCsvStep" class="step"><div class="step-no">STEP 1</div><h3>Wayfarer MapからPOIを抽出する</h3><p>Wayfarer Mapから「Nearby Wayspots」を押して Export CSVを実行します。<br>※広い公園の場合は複数回に分けて抽出してください。</p><a href="docs/poi-export-guide.pdf" target="_blank" class="link-btn">📍 POI一括抽出マニュアルを開く</a><p class="note">初回利用でスクリプトをまだ導入していない方は、<a href="#" onclick="openTab('script', this); return false;">スクリプト導入方法</a>をご確認ください。</p></div>
       <div id="customCsvStep" class="step" style="display:none;"><div class="step-no">STEP 1</div><h3>POI一覧を自分で作成する</h3><p class="note">Wayfarer Mapを使わず、自分で整理したPOI一覧を読み込む方法です。<br>自作CSVを初めて作る場合は、入力用Excelテンプレートをご利用ください。</p><a href="docs/campsite-poi-template.xlsx" class="link-btn" download>📊 自作CSV用Excelテンプレートをダウンロード</a><div class="custom-csv-rule-box"><strong>入力する列</strong><ul><li>POI名</li><li>緯度</li><li>経度</li><li>POI種別</li></ul><p class="note">POI種別には、次のいずれかを入力してください。</p><ul><li><strong>ポケストップ</strong></li><li><strong>ジム</strong></li><li><strong>パワースポット</strong></li></ul><p class="note">または、<strong>pokestop</strong>、<strong>gym</strong>、<strong>powerspot</strong> と入力しても判定できます。</p></div><p class="note">Excelへの入力が完了したら、「CSV UTF-8（コンマ区切り）」形式で保存してください。<br>保存したCSVは、次のSTEP 2で読み込みます。</p></div>
       <div class="step"><div class="step-no">STEP 2</div><p>CSV ファイルを選択します。<br>※正しくポケストップ・ジム・パワースポットを分類するため、CSVの使用を推奨します。KML / KMZでは分類できない場合があります。</p><input type="file" id="fileInput" multiple></div>
-      <div class="step"><div class="step-no">STEP 3</div><p>生成する円を選択します。</p><div class="checks"><label><input type="checkbox" name="radius" value="40" checked>40m円（基本距離）</label><br><label><input type="checkbox" name="radius" value="30" checked>30m円（調整用）</label><p class="note">POI作成時は40mで統一する（管理者側の調整余地を確保するため）。<br>配置が厳しい場合のみ、30mまで調整可能とする。</p></div></div>
-      <div class="step"><div class="step-no">STEP 4</div><p>KMZを生成します。出力されるレイヤーは以下の構成です。</p><ul><li>既存 PokéStop</li><li>既存 Gym</li><li>既存 PowerSpot</li><li>新規 PokéStop</li><li>新規 Gym</li><li>新規 PowerSpot</li><li>40m円（基本距離）</li><li>30m円（調整用）</li></ul><button class="generate" onclick="generateKMZ()">KMZを生成</button><div id="status"></div><p class="data-upload-notice">本ツールの精度向上と今後の機能改善のため、生成したKMZファイルと解析結果を匿名で収集しています。</p></div>
+      <div class="step"><div class="step-no">STEP 3</div><p>生成する円を選択します。</p><div class="checks"><label><input type="checkbox" name="radius" value="40" checked>40m円（参考用）</label><br><label><input type="checkbox" name="radius" value="30" checked>30m円（参考用）</label><p class="note">POI配置は原則50m以上。50m未満は必要性を確認してください。<br>このツールの30m・40m円は参考用です。</p></div></div>
+      <div class="step"><div class="step-no">STEP 4</div><p>KMZを生成します。出力されるレイヤーは以下の構成です。</p><ul><li>既存 PokéStop</li><li>既存 Gym</li><li>既存 PowerSpot</li><li>新規 PokéStop</li><li>新規 Gym</li><li>新規 PowerSpot</li><li>40m円（参考用）</li><li>30m円（参考用）</li></ul><button class="generate" onclick="generateKMZ()">KMZを生成</button><div id="status"></div><p class="data-upload-notice">本ツールの精度向上と今後の機能改善のため、生成したKMZファイルと解析結果を匿名で収集しています。</p></div>
       <div class="step"><div class="step-no">STEP 5</div><h3>Google My Mapsにインポート</h3><p class="note">生成されたKMZファイルをGoogle My Mapsにインポートしてください。<br>出力構成に応じたレイヤーで表示されます</p><button class="guide-btn" onclick="toggleRenameGuide()">iPhoneでZIPになった場合</button><div id="renameGuide" class="rename-guide"><p>iPhoneではKMZがZIPとして保存されてしまいます。<br>その場合は以下の手順で拡張子を変更してください。<br></p><ol><li>ファイルアプリを開く</li><li>保存されたZIPファイルを長押し</li><li>「名称変更」を選択</li><li>末尾の <strong>.zip</strong> を <strong>.kmz</strong> に変更</li><li>「完了」を押す</li><li>保存されたKMZファイルをgoogleドライブに移動する</li></ol></div></div>
       <div class="step return-step-card"><div class="step-no">STEP 6</div><h3>新規POIが決まったら、完成KMZを書き出して戻ってきてね</h3><p class="note">Google My Mapsで新規POIの配置が終わったら、完成した地図をKMZ形式で書き出してください。<br>そのKMZをこのツールの「距離チェック」で読み込み、提出前確認を行います。</p><div class="step-note"><strong>STEP 6でやること</strong><br>① Google My Mapsで新規POIを配置する<br>② 活動範囲ポリゴンを作成する<br>③ 完成した地図をKMZ形式で書き出す<br>④ このツールへ戻る<br>⑤ 距離チェックで完成KMZを読み込む</div><p class="note">※iPhoneでKMZがZIPとして保存された場合は、上の「ZIPをKMZへ変更する手順」を確認してください。</p><button type="button" class="return-home-button" onclick="openReturnModal()">🐏 設計できたよ！ 戻ってきました</button></div>
     </div>
   </section>
 
-<section id="circle-tools" class="tab-content"><div class="panel"><h2>円だけ生成</h2><p class="note">既存のGoogle My Mapsを調整するための補助機能です。<br>CSV / KML / KMZから、30m円・40m円だけを生成できます。</p><div class="step"><div class="step-no">補助機能</div><h3>円だけ生成</h3><p class="note">CSV / KML / KMZから、30m円・40m円だけを生成します。<br>既存のMy Mapsに円レイヤーだけ追加したい場合に使います。</p><p class="note" style="padding:12px;border-radius:12px;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.35);color:#fed7aa;">⚠ 既に作成済みのMy Mapsから書き出したKMZを読み込む場合、既存の30m円・40m円レイヤーは自動で読み込み対象から除外します。<br>ただし、My Maps上の古い円レイヤーは自動削除できないため、新しい円KMZをインポートする前に、My Maps側で古い円レイヤーを削除してください。</p><p>円を作成したいファイルを選択します。</p><input type="file" id="circleOnlyFileInput" multiple accept=".csv,.kmz,.kml,.zip,text/csv,application/vnd.google-earth.kmz,application/vnd.google-earth.kml+xml,application/zip"><div class="checks"><label><input type="checkbox" name="circleOnlyRadius" value="40" checked>40m円（基本距離）</label><br><label><input type="checkbox" name="circleOnlyRadius" value="30" checked>30m円（調整用）</label></div><button class="generate" onclick="generateCircleOnlyKMZ()">円だけKMZを生成</button><div id="circleOnlyStatus"></div></div></div></section>
+<section id="circle-tools" class="tab-content"><div class="panel"><h2>円だけ生成</h2><p class="note">既存のGoogle My Mapsを調整するための補助機能です。<br>CSV / KML / KMZから、30m円・40m円だけを生成できます。</p><div class="step"><div class="step-no">補助機能</div><h3>円だけ生成</h3><p class="note">CSV / KML / KMZから、30m円・40m円だけを生成します。<br>既存のMy Mapsに円レイヤーだけ追加したい場合に使います。</p><p class="note" style="padding:12px;border-radius:12px;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.35);color:#fed7aa;">⚠ 既に作成済みのMy Mapsから書き出したKMZを読み込む場合、既存の30m円・40m円レイヤーは自動で読み込み対象から除外します。<br>ただし、My Maps上の古い円レイヤーは自動削除できないため、新しい円KMZをインポートする前に、My Maps側で古い円レイヤーを削除してください。</p><p>円を作成したいファイルを選択します。</p><input type="file" id="circleOnlyFileInput" multiple accept=".csv,.kmz,.kml,.zip,text/csv,application/vnd.google-earth.kmz,application/vnd.google-earth.kml+xml,application/zip"><div class="checks"><label><input type="checkbox" name="circleOnlyRadius" value="40" checked>40m円（参考用）</label><br><label><input type="checkbox" name="circleOnlyRadius" value="30" checked>30m円（参考用）</label></div><button class="generate" onclick="generateCircleOnlyKMZ()">円だけKMZを生成</button><div id="circleOnlyStatus"></div></div></div></section>
 
 <section id="deduplicate-poi" class="tab-content"><div class="panel"><h2>🧹 重複POI整理</h2><p class="note">CSVを複数読み込み、同じ座標に重複している既存POIを1件にまとめます。<br>一地域を複数箇所から抽出したCSVを整理し、重複削除済みKMZを生成できます。<br>KML / KMZは従来どおり、1ファイル内の重複整理に対応します。</p><div class="step"><div class="step-no">補助機能</div><h3>既存POIの重複を削除する</h3><p class="note">複数CSVをまとめて読み込み、同じ座標に重複している既存POIを1件にまとめます。<br>新規POI、30m円、40m円、ダミーポイントは削除対象になりません。</p><p class="note" style="padding:12px;border-radius:12px;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.30);color:#bae6fd;">💡 KML / KMZを読み込んだ場合は、元のレイヤー構成を維持したまま既存POIの重複だけを削除します。<br>CSVを読み込んだ場合は、整理済みの既存POI分類KMZを新しく生成します。</p><p>整理したいCSV / KML / KMZファイルを選択します。</p><input type="file" id="deduplicatePoiFile" multiple accept=".csv,.kmz,.kml,.zip"><button class="generate" onclick="generateDeduplicatedPoiKMZ()">重複を削除したKMZを生成</button><div id="deduplicatePoiStatus"></div></div></div></section>
 
@@ -561,18 +578,62 @@
 </section>
 
 <section id="script" class="tab-content">
+  <div class="remote-prep-intro">
+    <h2>準備する</h2>
+    <p>Wayfarer Mapからデータを取得するためにスクリプトインストールをします。</p>
+    <button type="button" class="remote-nav" onclick="openTab('remote-acquire', null)">導入済みの方：データを取得</button>
+  </div>
   <div class="panel">
     <h2>スクリプト導入方法</h2>
     <p class="note">利用する端末を選んでください。<br>選択した端末に必要な手順だけを表示します。</p>
     <div class="script-device-grid"><button type="button" class="script-device-card" onclick="showScriptFlow('pc', this)"><span class="script-device-icon">💻</span><strong>PC版</strong><small>Chromeを使用</small></button><button type="button" class="script-device-card" onclick="showScriptFlow('iphone', this)"><span class="script-device-icon">🍎</span><strong>iPhone版</strong><small>Safariを使用</small></button><button type="button" class="script-device-card" onclick="showScriptFlow('android', this)"><span class="script-device-icon">🤖</span><strong>Android版</strong><small>Firefoxを使用</small></button></div>
-    <div id="scriptFlowPc" class="script-flow"><div class="step"><div class="step-no">PC STEP 1</div><h3>Tampermonkeyをインストール</h3><p class="note">Chromeブラウザに、ユーザースクリプト管理用の拡張機能を追加します。</p><a class="link-btn" href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=ja" target="_blank">Tampermonkeyをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">PC STEP 2</div><h3>Chromeの拡張機能設定を確認する</h3><p class="note">Tampermonkeyを追加しただけでは、まだ設定が足りません。<br>Chromeの拡張機能画面で、以下の項目をONにしてください。</p><ol class="note"><li>Chrome右上の「︙」を押す</li><li>「拡張機能」を押す</li><li>「拡張機能を管理」を押す</li><li>画面右上の「デベロッパーモード」をONにする</li><li>Tampermonkeyの枠内にある「詳細」を押す</li><li>「ユーザースクリプトを許可する」をONにする</li></ol></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">PC STEP 3</div><h3>Baseをインストール</h3><p class="note">下のボタンを押すと、Tampermonkeyの画面が開きます。<br>画面内の「インストール」を押してください。</p><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-base.user.js" target="_blank">Baseをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">PC STEP 4</div><h3>S2 Cellsをインストール</h3><p class="note">Baseのインストールが終わったら、続けてS2 Cellsを追加します。<br>下のボタンを押し、Tampermonkeyの画面内にある「インストール」を押してください。</p><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-s2-cells.user.js" target="_blank">S2 Cellsをインストール</a></div><div class="flow-arrow">↓</div><div class="step script-step-complete"><div class="step-no">PC STEP 5</div><h3>Wayfarer Mapで動作を確認する</h3><p class="note">BaseとS2 Cellsのインストールが終わったら、ChromeでWayfarer Mapを開いてください。<br>左上にアイコンが2つ表示されたら導入完了です。</p><div class="script-check-image-wrap"><p class="script-check-label">✓ このように画面左上へアイコンが2つ表示されれば成功です</p><img src="assets/wayfarer-icons-check.png" alt="Wayfarer Map左上にアイコンが2つ表示された正常な状態" class="script-check-image"></div><a class="link-btn" href="https://wayfarer.nianticlabs.com/new/" target="_blank">ChromeでWayfarer Mapを開く</a></div><div class="flow-arrow">↓</div><div class="step script-step-next"><div class="step-no">NEXT STEP</div><h3>POIを抽出する</h3><p class="note">スクリプトの導入が完了したら、Wayfarer MapからPOIを抽出してください。<br>詳しい手順は、POI一括抽出マニュアルをご確認ください。</p><a class="link-btn" href="docs/poi-export-guide.pdf" target="_blank">📍 POI一括抽出マニュアルを開く</a><a class="link-btn" href="#" onclick="openTab('tool', this); return false;">キャンプサイト作成へ戻る</a></div></div>
-    <div id="scriptFlowIphone" class="script-flow"><div class="step"><div class="step-no">iPhone STEP 1</div><h3>Userscriptsをインストール</h3><p class="note">App StoreからUserscriptsアプリを追加します。</p><a class="link-btn" href="https://apps.apple.com/jp/app/userscripts/id1463298887" target="_blank">Userscriptsをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">iPhone STEP 2</div><h3>Safariの機能拡張をONにする</h3><p class="note">Userscriptsをインストールしただけでは、まだ使えません。<br>Safari側でも機能拡張をONにしてください。</p><ol class="note"><li>Safariを開く</li><li>Safari左上のメニューを押す</li><li>「機能拡張を管理」を押す</li><li>一覧にある「Userscripts」をONにする</li></ol></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">iPhone STEP 3</div><h3>Baseをインストール</h3><p class="note">下のボタンを押すと、スクリプトの画面が開きます。<br>Safari左上のメニューから「Userscripts」を押し、続けて「Tap to Install」を押してください。</p><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-base.user.js" target="_blank">Baseをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">iPhone STEP 4</div><h3>S2 Cellsをインストール</h3><p class="note">Baseのインストールが終わったら、次にS2 Cellsを追加します。<br>同じように、Safari左上のメニューから「Userscripts」を押し、続けて「Tap to Install」を押してください。</p><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-s2-cells.user.js" target="_blank">S2 Cellsをインストール</a></div><div class="flow-arrow">↓</div><div class="step script-step-complete"><div class="step-no">iPhone STEP 5</div><h3>Wayfarer Mapで動作を確認する</h3><p class="note">BaseとS2 Cellsのインストールが終わったら、SafariでWayfarer Mapを開いてください。<br>左上にアイコンが2つ表示されたら導入完了です。</p><div class="script-check-image-wrap"><p class="script-check-label">✓ このように画面左上へアイコンが2つ表示されれば成功です</p><img src="assets/wayfarer-icons-check.png" alt="Wayfarer Map左上にアイコンが2つ表示された正常な状態" class="script-check-image"></div><a class="link-btn" href="https://wayfarer.nianticlabs.com/new/" target="_blank">SafariでWayfarer Mapを開く</a></div><div class="flow-arrow">↓</div><div class="step script-step-next"><div class="step-no">NEXT STEP</div><h3>POIを抽出する</h3><p class="note">スクリプトの導入が完了したら、Wayfarer MapからPOIを抽出してください。<br>詳しい手順は、POI一括抽出マニュアルをご確認ください。</p><a class="link-btn" href="docs/poi-export-guide.pdf" target="_blank">📍 POI一括抽出マニュアルを開く</a><a class="link-btn" href="#" onclick="openTab('tool', this); return false;">キャンプサイト作成へ戻る</a></div></div>
-    <div id="scriptFlowAndroid" class="script-flow"><div class="step"><div class="step-no">Android STEP 1</div><h3>Firefoxをインストール</h3><p class="note">Android版ではFirefoxブラウザを使用します。</p><a class="link-btn" href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank">Firefoxをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">Android STEP 2</div><h3>TampermonkeyをFirefoxに追加する</h3><p class="note">Firefoxで下のボタンを開き、Tampermonkeyを追加してください。<br>Chromeではなく、必ずFirefoxで開いてください。</p><ol class="note"><li>下のボタンを押す</li><li>Firefoxでページを開く</li><li>「Firefoxへ追加」を押す</li><li>確認画面で「追加」を押す</li></ol><a class="link-btn" href="https://addons.mozilla.org/ja/firefox/addon/tampermonkey/" target="_blank">TampermonkeyをFirefoxに追加</a><p class="note" style="margin-top:14px;padding:12px;border-radius:12px;background:rgba(59,130,246,0.12);border:1px solid rgba(96,165,250,0.35);color:#bfdbfe;">ℹ Tampermonkey追加後に案内ページが開きますが、<br>そのページでは何も押さなくて大丈夫です。<br>この手順ページへ戻り、次のSTEPへ進んでください。</p></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">Android STEP 3</div><h3>Baseをインストール</h3><p class="note">Firefoxで下のボタンを開いてください。<br>Tampermonkeyの画面が表示されたら、「インストール」を押してください。</p><p class="note" style="margin-top:14px;padding:12px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.38);color:#fde68a;">⚠ インストール画面に注意文が表示されます。<br>今回案内しているリンクから開いた場合は、画面下部の「インストール」を押して進んでください。</p><div class="script-warning-image-wrap"><p class="script-warning-label">この画面が表示されても問題ありません</p><img src="assets/script-install-warning.PNG" alt="Android版Firefoxで表示されるユーザースクリプトのインストール確認画面" class="script-warning-image"></div><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-base.user.js" target="_blank">Baseをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">Android STEP 4</div><h3>S2 Cellsをインストール</h3><p class="note">Baseのインストールが終わったら、続けてS2 Cellsを追加します。<br>Firefoxで下のボタンを開き、Tampermonkeyの画面で「インストール」を押してください。</p><p class="note" style="margin-top:14px;padding:12px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.38);color:#fde68a;">⚠ STEP 3と同じ注意文が表示されます。<br>画面下部の「インストール」を押して進んでください。</p><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-s2-cells.user.js" target="_blank">S2 Cellsをインストール</a></div><div class="flow-arrow">↓</div><div class="step script-step-complete"><div class="step-no">Android STEP 5</div><h3>Wayfarer Mapで動作を確認する</h3><p class="note">BaseとS2 Cellsのインストールが終わったら、FirefoxでWayfarer Mapを開いてください。<br>左上にアイコンが2つ表示されたら導入完了です。</p><div class="script-check-image-wrap"><p class="script-warning-label">この画面が表示されても問題ありません</p><img src="assets/wayfarer-icons-check.png" alt="Wayfarer Map左上にアイコンが2つ表示された正常な状態" class="script-check-image"></div><a class="link-btn" href="https://wayfarer.nianticlabs.com/new/" target="_blank">FirefoxでWayfarer Mapを開く</a></div><div class="flow-arrow">↓</div><div class="step script-step-next"><div class="step-no">NEXT STEP</div><h3>POIを抽出する</h3><p class="note">スクリプトの導入が完了したら、Wayfarer MapからPOIを抽出してください。<br>詳しい手順は、POI一括抽出マニュアルをご確認ください。</p><a class="link-btn" href="docs/poi-export-guide.pdf" target="_blank">📍 POI一括抽出マニュアルを開く</a><a class="link-btn" href="#" onclick="openTab('tool', this); return false;">キャンプサイト作成へ戻る</a></div></div>
+    <div id="scriptFlowPc" class="script-flow"><div class="step"><div class="step-no">PC STEP 1</div><h3>Tampermonkeyをインストール</h3><p class="note">Chromeブラウザに、ユーザースクリプト管理用の拡張機能を追加します。</p><a class="link-btn" href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=ja" target="_blank">Tampermonkeyをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">PC STEP 2</div><h3>Chromeの拡張機能設定を確認する</h3><p class="note">Tampermonkeyを追加しただけでは、まだ設定が足りません。<br>Chromeの拡張機能画面で、以下の項目をONにしてください。</p><ol class="note"><li>Chrome右上の「︙」を押す</li><li>「拡張機能」を押す</li><li>「拡張機能を管理」を押す</li><li>画面右上の「デベロッパーモード」をONにする</li><li>Tampermonkeyの枠内にある「詳細」を押す</li><li>「ユーザースクリプトを許可する」をONにする</li></ol></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">PC STEP 3</div><h3>Baseをインストール</h3><p class="note">下のボタンを押すと、Tampermonkeyの画面が開きます。<br>画面内の「インストール」を押してください。</p><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-base.user.js" target="_blank">Baseをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">PC STEP 4</div><h3>S2 Cellsをインストール</h3><p class="note">Baseのインストールが終わったら、続けてS2 Cellsを追加します。<br>下のボタンを押し、Tampermonkeyの画面内にある「インストール」を押してください。</p><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-s2-cells.user.js" target="_blank">S2 Cellsをインストール</a></div><div class="flow-arrow">↓</div><div class="step script-step-complete"><div class="step-no">PC STEP 5</div><h3>Wayfarer Mapで動作を確認する</h3><p class="note">BaseとS2 Cellsのインストールが終わったら、ChromeでWayfarer Mapを開いてください。<br>左上にアイコンが2つ表示されたら導入完了です。</p><div class="script-check-image-wrap"><p class="script-check-label">✓ このように画面左上へアイコンが2つ表示されれば成功です</p><img src="assets/wayfarer-icons-check.png" alt="Wayfarer Map左上にアイコンが2つ表示された正常な状態" class="script-check-image"></div><a class="link-btn" href="https://wayfarer.nianticlabs.com/new/" target="_blank">ChromeでWayfarer Mapを開く</a></div><div class="flow-arrow">↓</div><div class="step script-step-next"><div class="step-no">NEXT STEP</div><h3>POIを抽出する</h3><p class="note">スクリプトの導入が完了したら、Wayfarer MapからPOIを抽出してください。<br>詳しい手順は、POI一括抽出マニュアルをご確認ください。</p><a class="link-btn" href="docs/poi-export-guide.pdf" target="_blank">📍 POI一括抽出マニュアルを開く</a><a class="link-btn" href="#" onclick="openTab('remote-acquire', this); return false;">データを取得へ</a></div></div>
+    <div id="scriptFlowIphone" class="script-flow"><div class="step"><div class="step-no">iPhone STEP 1</div><h3>Userscriptsをインストール</h3><p class="note">App StoreからUserscriptsアプリを追加します。</p><a class="link-btn" href="https://apps.apple.com/jp/app/userscripts/id1463298887" target="_blank">Userscriptsをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">iPhone STEP 2</div><h3>Safariの機能拡張をONにする</h3><p class="note">Userscriptsをインストールしただけでは、まだ使えません。<br>Safari側でも機能拡張をONにしてください。</p><ol class="note"><li>Safariを開く</li><li>Safari左上のメニューを押す</li><li>「機能拡張を管理」を押す</li><li>一覧にある「Userscripts」をONにする</li></ol></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">iPhone STEP 3</div><h3>Baseをインストール</h3><p class="note">下のボタンを押すと、スクリプトの画面が開きます。<br>Safari左上のメニューから「Userscripts」を押し、続けて「Tap to Install」を押してください。</p><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-base.user.js" target="_blank">Baseをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">iPhone STEP 4</div><h3>S2 Cellsをインストール</h3><p class="note">Baseのインストールが終わったら、次にS2 Cellsを追加します。<br>同じように、Safari左上のメニューから「Userscripts」を押し、続けて「Tap to Install」を押してください。</p><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-s2-cells.user.js" target="_blank">S2 Cellsをインストール</a></div><div class="flow-arrow">↓</div><div class="step script-step-complete"><div class="step-no">iPhone STEP 5</div><h3>Wayfarer Mapで動作を確認する</h3><p class="note">BaseとS2 Cellsのインストールが終わったら、SafariでWayfarer Mapを開いてください。<br>左上にアイコンが2つ表示されたら導入完了です。</p><div class="script-check-image-wrap"><p class="script-check-label">✓ このように画面左上へアイコンが2つ表示されれば成功です</p><img src="assets/wayfarer-icons-check.png" alt="Wayfarer Map左上にアイコンが2つ表示された正常な状態" class="script-check-image"></div><a class="link-btn" href="https://wayfarer.nianticlabs.com/new/" target="_blank">SafariでWayfarer Mapを開く</a></div><div class="flow-arrow">↓</div><div class="step script-step-next"><div class="step-no">NEXT STEP</div><h3>POIを抽出する</h3><p class="note">スクリプトの導入が完了したら、Wayfarer MapからPOIを抽出してください。<br>詳しい手順は、POI一括抽出マニュアルをご確認ください。</p><a class="link-btn" href="docs/poi-export-guide.pdf" target="_blank">📍 POI一括抽出マニュアルを開く</a><a class="link-btn" href="#" onclick="openTab('remote-acquire', this); return false;">データを取得へ</a></div></div>
+    <div id="scriptFlowAndroid" class="script-flow"><div class="step"><div class="step-no">Android STEP 1</div><h3>Firefoxをインストール</h3><p class="note">Android版ではFirefoxブラウザを使用します。</p><a class="link-btn" href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank">Firefoxをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">Android STEP 2</div><h3>TampermonkeyをFirefoxに追加する</h3><p class="note">Firefoxで下のボタンを開き、Tampermonkeyを追加してください。<br>Chromeではなく、必ずFirefoxで開いてください。</p><ol class="note"><li>下のボタンを押す</li><li>Firefoxでページを開く</li><li>「Firefoxへ追加」を押す</li><li>確認画面で「追加」を押す</li></ol><a class="link-btn" href="https://addons.mozilla.org/ja/firefox/addon/tampermonkey/" target="_blank">TampermonkeyをFirefoxに追加</a><p class="note" style="margin-top:14px;padding:12px;border-radius:12px;background:rgba(59,130,246,0.12);border:1px solid rgba(96,165,250,0.35);color:#bfdbfe;">ℹ Tampermonkey追加後に案内ページが開きますが、<br>そのページでは何も押さなくて大丈夫です。<br>この手順ページへ戻り、次のSTEPへ進んでください。</p></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">Android STEP 3</div><h3>Baseをインストール</h3><p class="note">Firefoxで下のボタンを開いてください。<br>Tampermonkeyの画面が表示されたら、「インストール」を押してください。</p><p class="note" style="margin-top:14px;padding:12px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.38);color:#fde68a;">⚠ インストール画面に注意文が表示されます。<br>今回案内しているリンクから開いた場合は、画面下部の「インストール」を押して進んでください。</p><div class="script-warning-image-wrap"><p class="script-warning-label">この画面が表示されても問題ありません</p><img src="assets/script-install-warning.PNG" alt="Android版Firefoxで表示されるユーザースクリプトのインストール確認画面" class="script-warning-image"></div><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-base.user.js" target="_blank">Baseをインストール</a></div><div class="flow-arrow">↓</div><div class="step"><div class="step-no">Android STEP 4</div><h3>S2 Cellsをインストール</h3><p class="note">Baseのインストールが終わったら、続けてS2 Cellsを追加します。<br>Firefoxで下のボタンを開き、Tampermonkeyの画面で「インストール」を押してください。</p><p class="note" style="margin-top:14px;padding:12px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.38);color:#fde68a;">⚠ STEP 3と同じ注意文が表示されます。<br>画面下部の「インストール」を押して進んでください。</p><a class="link-btn" href="https://gitlab.com/Tntnnbltn/wayfarer-addons/-/raw/main/wayfarer-map-mods-s2-cells.user.js" target="_blank">S2 Cellsをインストール</a></div><div class="flow-arrow">↓</div><div class="step script-step-complete"><div class="step-no">Android STEP 5</div><h3>Wayfarer Mapで動作を確認する</h3><p class="note">BaseとS2 Cellsのインストールが終わったら、FirefoxでWayfarer Mapを開いてください。<br>左上にアイコンが2つ表示されたら導入完了です。</p><div class="script-check-image-wrap"><p class="script-warning-label">この画面が表示されても問題ありません</p><img src="assets/wayfarer-icons-check.png" alt="Wayfarer Map左上にアイコンが2つ表示された正常な状態" class="script-check-image"></div><a class="link-btn" href="https://wayfarer.nianticlabs.com/new/" target="_blank">FirefoxでWayfarer Mapを開く</a></div><div class="flow-arrow">↓</div><div class="step script-step-next"><div class="step-no">NEXT STEP</div><h3>POIを抽出する</h3><p class="note">スクリプトの導入が完了したら、Wayfarer MapからPOIを抽出してください。<br>詳しい手順は、POI一括抽出マニュアルをご確認ください。</p><a class="link-btn" href="docs/poi-export-guide.pdf" target="_blank">📍 POI一括抽出マニュアルを開く</a><a class="link-btn" href="#" onclick="openTab('remote-acquire', this); return false;">データを取得へ</a></div></div>
   </div>
 </section>
 
-<section id="guide" class="tab-content"><div class="panel"><h2>設計ガイド</h2><div class="grid"><div class="step"><div class="step-no">考え方</div><h3>My Mapsは「地図」ではなく<br>「設計図」</h3><p class="note">どこに人が集まり、どのように遊び、どこで交流が生まれるかを伝えるための設計図です。</p></div><div class="step"><div class="step-no">基本距離</div><h3>40mを基本にする</h3><p class="note">POI作成時は40mで統一する（管理者側の調整余地を確保するため）。<br>配置が厳しい場合のみ、30mまで調整可能とします。</p></div><div class="step"><div class="step-no">上限</div><h3>新規POIは最大25個</h3><p class="note">25個は上限であり、すべて追加される保証はありません。<br>体験設計の意図が伝わることが重要です。</p></div><div class="step"><div class="step-no">レイヤー</div><h3>レイヤーを分ける</h3><p class="note">既存POI、新規POI、活動エリアは混在させず、<br>カテゴリごとに分けて管理します。</p></div></div></div></section>
-<section id="check" class="tab-content"><div class="panel"><h2>申請前チェックリスト</h2><ul><li>□ POI作成時は40mで統一している</li><li>□ 配置が厳しい箇所のみ30mで調整している</li><li>□ 新規POIは25個以内に収まっている</li><li>□ 既存POIと新規POIのレイヤーを分けている</li><li>□ 活動エリア（ゾーン）のレイヤーを設定している</li><li>□ 「置ける」より「遊びやすい」を優先している</li></ul></div></section>
+<section id="remote-acquire" class="tab-content"><div class="panel remote-detail">
+  <h2>③ データを取得</h2>
+  <ol>
+    <li>Wayfarer Mapを別タブで開きます（このツールのタブは残します）。</li>
+    <li>対象地域を表示し、必要な範囲に絞ります。</li>
+    <li>導入済みスクリプトの Nearby Wayspots → Export CSV を実行します。</li>
+    <li>CSVを端末に保存し、保存先を確認します（PC：ダウンロード、iPhone：ファイル、Android：Downloadなど）。</li>
+    <li>ブラウザのタブ切替でCampsite Design Toolに戻ります。</li>
+    <li>④ 作るからCreative Modeを開き、CSVを読み込みます。</li>
+  </ol>
+  <a class="remote-nav" href="https://wayfarer.nianticlabs.com/new/" target="_blank" rel="noopener noreferrer">Wayfarer Mapを開く</a>
+  <a class="remote-nav" href="docs/poi-export-guide.pdf" target="_blank" rel="noopener">POI一括抽出マニュアル</a>
+  <button type="button" class="remote-nav" onclick="openTab('script', null)">端末別スクリプト導入方法</button>
+  <a class="remote-nav" href="./creative/index.html">④ 作る</a>
+</div></section>
+<section id="remote-check" class="tab-content"><div class="panel remote-detail">
+  <h2>⑤ チェックする</h2>
+  <p>Creative Modeで出力した完成KMZ、またはGoogle My Mapsの完成KMZを読み込み、既存の距離チェックと提出前チェックを利用します。</p>
+  <p class="note">POI上限、活動範囲ポリゴン、重複候補、距離、50m未満の理由、安全性、プレイ環境、プライバシーを確認します。原則50m以上、30m・40mは参考値です。</p>
+  <button type="button" class="remote-nav" onclick="openTab('distance', null)">完成KMZを読み込む・距離チェック</button>
+  <button type="button" class="remote-nav" onclick="openTab('check', null); renderPreSubmitCheck()">提出前チェック</button>
+  <a class="remote-nav" href="./creative/index.html">④ 作る（修正）</a>
+  <button type="button" class="remote-nav" onclick="openTab('remote-reflect', null)">⑥ 反映する</button>
+</div></section>
+<section id="remote-reflect" class="tab-content"><div class="panel remote-detail">
+  <h2>⑥ 反映する</h2>
+  <p>完成KMZをGoogle My Mapsに手動でインポートします。</p>
+  <ol><li>新規マップまたは既存マップを開きます。</li><li>KMZをインポートします。</li><li>レイヤーと表示を確認し、必要に応じ共有URLを設定します。</li><li>ブラウザのタブ切替（またはSafariの元のタブ）でCampsite Design Toolに戻ります。</li></ol>
+  <details><summary>PC / iPhone / Android の案内</summary>
+    <p>PC：保存済みKMZを選択します。</p>
+    <p>iPhone：Safariで開きます。既存のURLコピー案内に従い、.kmz.zipの場合はファイルアプリで末尾の.zipを削除してください。</p>
+    <p>Android：DownloadのKMZをGoogle Driveへ移動し、My Mapsで選択します。</p>
+    <button type="button" class="remote-nav" onclick="openGoogleDriveForKmz()">Google Driveを開く</button>
+  </details>
+  <button type="button" class="remote-nav" onclick="openGoogleMyMaps()">Google My Mapsを開く（iPhoneはURLコピー）</button>
+  <a class="remote-nav" href="docs/campsite-guide.pdf?v=20260928-1" target="_blank" rel="noopener">既存マニュアル</a>
+  <p class="note">My Mapsへの反映は正式申請・承認とは別です。公開・申請・共有は自動実行しません。</p>
+  <a class="remote-nav" href="./creative/index.html">④ 作る（修正）</a>
+</div></section>
+<section id="guide" class="tab-content"><div class="panel"><h2>ルール確認</h2><p class="note">活動範囲、安全性、歩きやすさを確認してください。</p><a class="remote-nav" href="docs/campsite-guide.pdf?v=20260928-1" target="_blank" rel="noopener">詳細マニュアル（PDF）</a><p class="note">Creative Mode内のルール案内も利用できます。</p><div class="grid"><div class="step"><div class="step-no">考え方</div><h3>My Mapsは「地図」ではなく<br>「設計図」</h3><p class="note">どこに人が集まり、どのように遊び、どこで交流が生まれるかを伝えるための設計図です。</p></div><div class="step"><div class="step-no">基本距離</div><h3>原則50m以上</h3><p class="note">50m未満の配置は理由を確認します。30m・40mは参考値であり、合否基準ではありません。</p></div><div class="step"><div class="step-no">上限</div><h3>新規POIは最大25個</h3><p class="note">ポケストップ12・ジム8・パワースポット5、合計25個まで。<br>25個は上限であり、すべて追加される保証はありません。<br>体験設計の意図が伝わることが重要です。</p></div><div class="step"><div class="step-no">レイヤー</div><h3>レイヤーを分ける</h3><p class="note">既存POI、新規POI、活動エリアは混在させず、<br>カテゴリごとに分けて管理します。</p></div></div></div></section>
+<section id="check" class="tab-content"><div class="remote-check-actions"><a class="remote-nav" href="./creative/index.html">④ 作る（修正）</a><button type="button" class="remote-nav" onclick="openTab('remote-reflect', null)">⑥ 反映する</button></div><div class="panel"><h2>申請前チェックリスト</h2><ul><li>□ POI間隔は原則50m以上</li><li>□ 50m未満の配置は理由を確認している</li><li>□ 新規POIは25個以内に収まっている</li><li>□ 既存POIと新規POIのレイヤーを分けている</li><li>□ 活動エリア（ゾーン）のレイヤーを設定している</li><li>□ 「置ける」より「遊びやすい」を優先している</li></ul></div></section>
 <section id="howto" class="tab-content"><div class="panel"><h2>使い方</h2><div class="step"><div class="step-no">1</div><h3>Wayfarer MapからCSVを抽出する</h3><p class="note">Wayfarer Map（スクリプト導入済み）から「Nearby Wayspots」を押して Export CSV を実行します。<br>広い公園の場合は2〜3回に分けて抽出してください。</p></div><div class="step"><div class="step-no">2</div><h3>このツールに読み込む</h3><p class="note">CSVファイルを選択してください。複数CSVを入れた場合、自動で重複削除されます。</p></div><div class="step"><div class="step-no">3</div><h3>KMZをMy Mapsへインポート</h3><p class="note">出力構成に応じたレイヤーで表示されます</p></div></div></section>
 <section id="distance" class="tab-content"><div class="panel"><h2>距離チェック</h2><p class="note">Google My Mapsで設計した完成KMZ(既存・新規あり)を読み込み、<br>新規POI・活動範囲ポリゴン・距離条件を提出前に確認します。</p><div class="step"><div class="step-no">STEP 1</div><h3>完成KMZを読み込む</h3><p class="note">Google My Mapsから書き出した、完成KMZファイルを選択してください。</p><p class="note" style="margin-top:8px;color:#facc15;font-weight:bold;">※CSVや途中確認用KMZではなく、提出直前の完成KMZを選択してください。</p><p class="note">完成KMZの書き出し方法が分からない場合は、<a href="docs/campsite-guide.pdf" target="_blank" rel="noopener">マニュアルPDF</a>を確認してください。</p><p class="note" style="margin-top:8px;padding:12px 14px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#fde68a;font-weight:bold;line-height:1.8;">※距離チェックを正しく行うため、Google My Mapsのレイヤー名には<br>正式なレイヤー名を使用してください。<br>例：既存ポケストップ／既存ジム／新規ポケストップ／新規ジム</p><input type="file" id="distanceFile"><div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.35);color:#bae6fd;font-size:13px;line-height:1.8;"><strong style="color:#7dd3fc;">📱 iPhoneをご利用の方へ</strong><br>KMZファイルが <strong>.kmz.zip</strong> として保存される場合があります。<br>その場合は、iPhoneの「ファイル」アプリで対象ファイルを長押しし、<br>「名称変更」から末尾の <strong>.zip</strong> だけを削除してください。<br><br><span style="opacity:0.9;">例：<strong>campsite_2026612.kmz.zip</strong><br>↓<br><strong>campsite_2026612.kmz</strong></span></div><div id="distancePoiSummary"></div></div><div class="step" id="distanceCheckStep"><div class="step-no">STEP 2</div><p class="note">読み込んだKMZから、<br>既存POIと新規POIを自動抽出して距離判定を行います。<br><br>対象となるPOIは以下です。<br>・ポケストップ<br>・ジム<br>・パワースポット<br><br><strong>重要：</strong><br>距離チェックを正しく行うため、Google My Mapsのレイヤー名には<br><strong>正式な6つのレイヤー名</strong>を使用してください。<br><br>例：<br>・既存ポケストップ<br>・既存ジム<br>・既存パワースポット<br>・新規ポケストップ<br>・新規ジム<br>・新規パワースポット<br><br>※円レイヤーや30m・40mなどの補助レイヤーは自動的に除外されます。</p><div id="distanceLayerList"></div></div><div class="step"><div class="step-no">現地環境チェック</div><p class="note">現地の通行・広場・回遊・待機環境を確認してください。</p><label><input type="checkbox" id="trafficOk">ここで立ち止まっても、後ろの人はスムーズに通れる</label><br><label><input type="checkbox" id="hasOpenSpace">広場・開けた空間がある</label><br><label><input type="checkbox" id="hasLoopRoute">回遊できる（複数ルートがある）</label><br><label><input type="checkbox" id="hasWaitingSpace">待機・集合しやすいスペースがある</label></div><div class="step"><div class="step-no">STEP 3</div><button class="generate" onclick="runDistanceCheck()">距離チェック実行</button><p class="data-upload-notice">本ツールの精度向上と今後の機能改善のため、距離チェックに使用したファイルと解析結果を匿名で収集しています。</p><div class="rank-guide-box"><strong>距離判定の見方</strong><br><br>🔴 密集：20m未満。近すぎるため、配置の見直し確定です。<br><br>🟠 滞留：20m以上30m未満。人が止まりやすい場所では注意しましょう。<br><br>🟡 軽微：30m以上40m未満。NIAの調整余地として確認します。<br><br>⚪ 40m以上：距離上は余裕があります。いいですね。</div><div id="distanceResult"></div><div id="distanceMap"></div></div></div></section>
 </div>
@@ -596,7 +657,7 @@
 <script src="js/distance-errors.js?v=3"></script>
 <script src="js/admin.js?v=2"></script>
 <script src="js/admin-review-knowledge.js?v=1"></script>
-<script src="js/main.js?v=8"></script>
+<script src="js/main.js?v=9-remote-v1"></script>
 <script src="js/campsite-file-guide.js?v=1"></script>
 <script src="js/dashboard-folders.js?v=2"></script>
 <script src="js/poi-layer-names.js?v=1"></script>
@@ -610,5 +671,6 @@
 <script src="js/capacity.js?v=5"></script>
 <div id="versionInfo" onclick="toggleVersionHistory()"></div>
 <div id="versionHistoryModal" class="version-modal"><div class="version-card"><h3>更新履歴</h3><div style="margin-bottom:16px;padding:10px;border-radius:10px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);"><div class="update-latest"><strong>最新更新</strong><br>v6.2.1（2026-07-07）<h3>v6.2.1</h3><ul><li>拠点充実度スコアで、既存POI同士の近接を減点対象外に変更</li><li>既存POI同士の近接は参考件数として表示</li></ul><h3>v6.0.0</h3><ul><li>iPhone .kmz.zip案内追加</li><li>新規POI上限説明追加</li><li>Buffers除外対応</li></ul><h3>v1.7.9</h3><ul><li>活動範囲ポリゴン表示</li><li>レイヤー判定改善</li></ul><button onclick="toggleVersionHistory()">閉じる</button></div></div></div></div>
+<script src="js/remote-home.js?v=1"></script>
 </body>
 </html>
