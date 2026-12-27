@@ -1,0 +1,33 @@
+name: Remote UI isolated delta
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  remote-ui:
+    if: github.ref == 'refs/heads/feature/remote-ui-v1-20261227'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - name: Run only new UI tests
+        run: |
+          cat > playwright.remote.config.mjs <<'EOF'
+          import { defineConfig, devices } from '@playwright/test';
+          import base from './playwright.config.mjs';
+          export default defineConfig({
+            ...base, retries: 0, testMatch: 'remote-home-delta.spec.mjs',
+            use: { baseURL: 'http://127.0.0.1:4173', locale: 'ja-JP', trace: 'retain-on-failure' },
+            projects: [
+              { name: 'pc', use: { browserName: 'chromium', viewport: {width:1280,height:900} } },
+              { name: 'iphone', use: { ...devices['iPhone 15'], browserName: 'webkit' } },
+              { name: 'android', use: { browserName: 'firefox', viewport: {width:393,height:852}, hasTouch:true } }
+            ]
+          });
+          EOF
+          npx playwright test --config playwright.remote.config.mjs
