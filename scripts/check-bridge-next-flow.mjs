@@ -276,9 +276,9 @@ const receiver = fs.readFileSync('bridge-receiver.html', 'utf8');
 const mainIndex = fs.readFileSync('index.html', 'utf8');
 
 assert.ok(caBootstrap.indexOf('const BOOTSTRAP_SCRIPT_SRC') < caBootstrap.indexOf('async function boot()'), 'Bootstrap base must be captured before first await');
-assert.ok(caBootstrap.includes("ca-access.js?v=5"), 'Standalone bootstrap must load CA access v5');
-assert.ok(creativeIndex.includes('ca-access-bootstrap.js?v=3'), 'Creative must bust stale auth bootstrap cache');
-assert.ok(caBootstrap.indexOf("ca-access.js?v=5") < caBootstrap.indexOf("CampsitePolicy?.ready"), 'Authentication must start before policy readiness is observed');
+assert.ok(caBootstrap.includes("ca-access.js?v=6"), 'Standalone bootstrap must load CA access v6');
+assert.ok(creativeIndex.includes('ca-access-bootstrap.js?v=4'), 'Creative must bust stale auth bootstrap cache');
+assert.ok(caBootstrap.indexOf("ca-access.js?v=6") < caBootstrap.indexOf("CampsitePolicy?.ready"), 'Authentication must start before policy readiness is observed');
 assert.ok(creativeIndex.includes("isBridgeProject?'CREATIVE MODEを開いています…':'認証システムを準備しています…'"), 'Bridge handoff must hide repeated auth copy');
 assert.ok(creativeIndex.includes("while(document.getElementById('caAccessGate'))"), 'Creative must keep authentication enforcement in the background');
 assert.ok(creativeIndex.includes("setBootStatus('CREATIVE MODE本体を準備しています…')"), 'Creative must move directly from hidden auth to runtime preparation');
