@@ -284,21 +284,6 @@
       return;
     }
 
-    const mini = document.createElement("button");
-    mini.type = "button";
-    mini.className = "dashboard-opening-mini";
-    mini.innerHTML = '<span aria-hidden="true">▶</span> オープニングを見る';
-    mini.setAttribute("aria-label", "オープニングを見る");
-    mini.addEventListener("click", () => {
-      if (typeof window.backToOpening === "function") {
-        window.backToOpening();
-      }
-    });
-
-    const lead = hero.querySelector(".lead");
-    if (lead) lead.insertAdjacentElement("afterend", mini);
-    else hero.appendChild(mini);
-
     openingButton.remove();
   }
 
